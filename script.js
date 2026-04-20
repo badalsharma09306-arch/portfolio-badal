@@ -1,101 +1,124 @@
-/* script.js */
-
 document.addEventListener('DOMContentLoaded', () => {
-    /* --- 1. Smooth Scrolling for Navigation Links --- */
-    const navLinks = document.querySelectorAll('.nav-links a');
+    
+    // --- Navbar Scroll Effect ---
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
 
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const targetId = this.getAttribute('href');
-            if(targetId === '#') return;
+    // --- Active Nav Link Update ---
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links li a');
 
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                // Determine offset for fixed header
-                const headerOffset = 80; 
-                const elementPosition = targetSection.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            // Subtract navbar height to change active state slightly earlier
+            if (scrollY >= (sectionTop - 150)) {
+                current = section.getAttribute('id');
+            }
+        });
 
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current) && current !== '') {
+                link.classList.add('active');
             }
         });
     });
 
-    /* --- 2. Modal interactions --- */
-    const modal = document.getElementById('contactModal');
-    const letsTalkBtn = document.getElementById('lets-talk-btn');
-    const closeBtn = document.getElementById('closeModal');
-    const contactForm = document.getElementById('contactForm');
+    // --- Background Particle Animation (Canvas) ---
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Resize canvas to fill window
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
-    // Open Contact Modal
-    letsTalkBtn.addEventListener('click', () => {
-        modal.style.display = 'block';
-        // Small timeout needed for CSS transition to trigger after display: block
-        setTimeout(() => {
-            modal.classList.add('show');
-        }, 10);
-    });
+    // Particle Configuration matching the design image (darker dots, very thin lines)
+    let particlesArray = [];
+    const numberOfParticles = (canvas.width * canvas.height) / 12000; 
 
-    // Close Contact Modal
-    const closeModal = () => {
-        modal.classList.remove('show');
-        setTimeout(() => {
-            modal.style.display = 'none';
-        }, 300); // Wait for transition out
-    };
-
-    closeBtn.addEventListener('click', closeModal);
-
-    // Close on outside click
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            closeModal();
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2.5 + 1; 
+            this.speedX = (Math.random() - 0.5) * 0.4; 
+            this.speedY = (Math.random() - 0.5) * 0.4;
         }
-    });
-
-    // Close on Escape key
-    window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('show')) {
-            closeModal();
-        }
-    });
-
-    /* --- 3. Form Submission Handling (localStorage) --- */
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        // Get Form Data
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const message = document.getElementById('message').value.trim();
-
-        // Object representing the submission
-        const formData = {
-            id: Date.now(),
-            name,
-            email,
-            message,
-            date: new Date().toLocaleString()
-        };
-
-        // Fetch existing entries from localStorage or initialize empty array
-        const existingData = JSON.parse(localStorage.getItem('portfolioMessages')) || [];
         
-        // Save new entry
-        existingData.push(formData);
-        localStorage.setItem('portfolioMessages', JSON.stringify(existingData));
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            
+            // Bounce backwards if hitting canvas edges
+            if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+            if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+        }
+        
+        draw() {
+            ctx.fillStyle = '#111111'; // Darker grey closer to black dots
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
 
-        // Let user know request was successful
-        alert(`Message Sent! Thanks for reaching out, ${name}.`);
+    function initParticles() {
+        particlesArray = [];
+        for (let i = 0; i < numberOfParticles; i++) {
+            particlesArray.push(new Particle());
+        }
+    }
 
-        // Reset form and close modal
-        contactForm.reset();
-        closeModal();
-    });
+    function connectParticles() {
+        let opacityValue = 1;
+        for (let a = 0; a < particlesArray.length; a++) {
+            for (let b = a; b < particlesArray.length; b++) {
+                // Calculate distance between particles
+                let dx = particlesArray[a].x - particlesArray[b].x;
+                let dy = particlesArray[a].y - particlesArray[b].y;
+                let distance = (dx * dx) + (dy * dy);
+                
+                // If particles are close enough, draw a line
+                if (distance < (canvas.width / 9) * (canvas.height / 9)) {
+                    opacityValue = 1 - (distance / 15000); 
+                    if (opacityValue > 0) {
+                        ctx.strokeStyle = `rgba(150, 150, 150, ${opacityValue * 0.25})`; // Thin subtle grey lines
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+    }
+
+    function animateParticles() {
+        requestAnimationFrame(animateParticles);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        for (let i = 0; i < particlesArray.length; i++) {
+            particlesArray[i].update();
+            particlesArray[i].draw();
+        }
+        connectParticles();
+    }
+
+    // Start Animation
+    initParticles();
+    animateParticles();
 });

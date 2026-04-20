@@ -3,362 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Badal. | Frontend Developer</title>
-    <!-- Modern Google Font: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Social Media Icons -->
+    <title>Badal | Portfolio</title>
+    <!-- Use Google Fonts (Poppins is close to the image's font) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navbar -->
-    <header>
+    <!-- Background Canvas for Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <i class="fa-brands fa-js hexagon-icon"></i> Badal
+        </a>
+        
         <nav>
-            <div class="logo">
-                Badal<span class="dot">.</span>
-            </div>
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
+                <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button id="lets-talk-btn" class="btn primary">Let's Talk</button>
         </nav>
     </header>
 
-    <main>
-        <!-- Home Section (Hero) -->
-        <section id="home" class="hero">
-            <div class="hero-text">
-                <h1>Hi, I'm <span class="highlight">Badal</span></h1>
-                <h2 class="subheading">AI/ML Engineer</h2>
-                <p class="description">
-                    Crafting data-driven solutions for complex problems. I specialize in training models, analyzing datasets, and bridging the gap between raw data and artificial intelligence.
-                </p>
-
-                <div class="social-icons">
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                </div>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-greeting">Hi There,</h1>
+            <h2 class="hero-title">I'm <span>Badal</span> <span class="highlight">Dev</span></h2>
+            <h3 class="hero-typing">I Am Into <span class="typing-text">Web Develop</span><span class="cursor">|</span></h3>
+            
+            <a href="#about" class="btn btn-primary">
+                About Me <i class="fa-solid fa-circle-arrow-down"></i>
+            </a>
+            
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/feed/" class="social-link" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="social-link" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link" aria-label="Dev"><i class="fa-brands fa-dev"></i></a>
             </div>
-            <div class="hero-image">
-                <img src="hero.png" alt="My Hero Photo">
-            </div>
-        </section>
-
-        <!-- Placeholder Sections to demonstrate smooth scrolling -->
-        <section id="about" class="about-section">
-            <div class="about-container text-content-only">
-                <h2 class="section-title">About <span class="highlight">Me</span></h2>
-                
-                <p class="lead-paragraph">
-                    I am an AI/ML Engineer and computer applications specialist based in Faridabad, driven by a fascination with how raw data can be transformed into actionable intelligence. With a strong foundation in programming languages like Python and C, alongside a deep understanding of Data Structures and System Design, I specialize in bridging the gap between theoretical algorithms and practical, real-world applications.
-                </p>
-                <p class="about-text">
-                    My focus lies in designing intelligent architectures and training machine learning models that solve complex problems. Whether it's analyzing datasets, optimizing processes through predictive modeling, or integrating smart algorithms with hardware sensors, I am dedicated to building technology that makes a tangible impact.
-                </p>
-
-                <div class="about-lists-wrapper">
-                    <h3>Technical Arsenal</h3>
-                    <ul class="premium-list">
-                        <li><strong>Core Languages:</strong> Python, C</li>
-                        <li><strong>AI/ML Domain:</strong> Machine Learning, Predictive Modeling, Deep Learning (RNNs), Data Analysis</li>
-                        <li><strong>Computer Science:</strong> System Design, Data Structures & Algorithms, Operating Systems</li>
-                        <li><strong>Problem Solving:</strong> Building scalable architectures and integrating ML models with real-world inputs (like IoT).</li>
-                    </ul>
-
-                    <h3>Featured AI/ML Projects</h3>
-                    <ul class="premium-list project-list">
-                        <li>
-                            <strong>AgriSense (AI-Driven Agricultural Optimizer):</strong> A smart system designed to modernize agricultural practices by analyzing real-time environmental data. Integrated IoT sensor data with advanced machine learning models to monitor field conditions and process continuous data streams for optimal resource allocation.
-                        </li>
-                        <li>
-                            <strong>FarmAI (Crop Yield Prediction System):</strong> A predictive modeling application focused on forecasting crop yields to empower farmers with data-driven decision-making. Leveraged Recurrent Neural Networks (RNNs) to analyze time-series data and historical patterns to build a highly accurate, scalable solution.
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-        <section id="portfolio" class="portfolio-section" style="padding-top: 120px; padding-bottom: 60px;">
-            <div class="resume-container">
-                <div class="resume-header">
-                    <h2><i class="fas fa-briefcase" style="color: #6d4c41;"></i> Badal Sharma – Portfolio</h2>
-                </div>
-                
-                <div class="resume-grid">
-                    <!-- Left Column -->
-                    <div class="resume-column left-column">
-                        
-                        <!-- Personal Information -->
-                        <div class="resume-card">
-                            <div class="card-header">
-                                <i class="fas fa-user"></i> Personal Information
-                            </div>
-                            <div class="card-content d-flex justify-between flex-wrap">
-                                <div class="personal-info-text">
-                                    <h3>Badal Sharma</h3>
-                                    <p><i class="fas fa-map-marker-alt"></i> Location: Faridabad, Haryana, India</p>
-                                    <p><i class="fas fa-phone-alt"></i> Phone: +91 XXXXX XXXXX</p>
-                                    <p><i class="fas fa-envelope"></i> Email: badalsharma@email.com</p>
-                                </div>
-                                <div class="social-links-box">
-                                    <p><i class="fas fa-globe"></i> LinkedIn/GitHub URLs</p>
-                                    <div class="social-icons-small">
-                                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Career Objective -->
-                        <div class="resume-card">
-                            <div class="card-header">
-                                <i class="fas fa-bullseye"></i> Career Objective
-                            </div>
-                            <div class="card-content">
-                                <p style="text-align: justify; line-height: 1.6;">
-                                    I am a passionate B.Tech CSE AIML under graduation student with a strong interest in full-stack web development. I aim to build scalable and user-friendly applications while continuously improving my technical and problem-solving skills. I am looking for opportunities to gain practical experience and contribute to real-world projects.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Education -->
-                        <div class="resume-card">
-                            <div class="card-header">
-                                <i class="fas fa-graduation-cap"></i> Education
-                            </div>
-                            <div class="card-content">
-                                <ul class="resume-list">
-                                    <li><strong>Bachelor of Technology in Computer Science and Engineering (B.Tech CSE AIML)</strong> (Currently Pursuing) Manav Rachna University</li>
-                                    <li><strong>Class 12 (Senior Secondary)</strong> Rawal International School – CBSE Board</li>
-                                    <li><strong>Class 10 (Secondary)</strong> Rawal International School – CBSE Board</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Technical Skills -->
-                        <div class="resume-card">
-                            <div class="card-header">
-                                <i class="fas fa-laptop-code"></i> Technical Skills
-                            </div>
-                            <div class="card-content">
-                                <ul class="resume-list">
-                                    <li><strong>Languages:</strong> Python, JavaScript, C/C++</li>
-                                    <li><strong>Web Development:</strong> HTML, CSS, Node.js, Express.js</li>
-                                    <li><strong>Database:</strong> MongoDB</li>
-                                    <li><strong>Tools:</strong> Git, VS Code, Vercel</li>
-                                    <li><strong>Concepts:</strong> Data Structures (Stack, Array), File Handling in Python, Backend Development</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Right Column -->
-                    <div class="resume-column right-column">
-                        
-                        <!-- Projects -->
-                        <div class="resume-card">
-                            <div class="card-header">
-                                <i class="fas fa-rocket"></i> Projects
-                            </div>
-                            <div class="card-content">
-                                <div class="project-item">
-                                    <h3 class="project-title"><i class="fas fa-diamond text-blue"></i> Student ERP System</h3>
-                                    <ul class="resume-list">
-                                        <li>Developed a full-stack ERP system for managing student data</li>
-                                        <li>Features: User authentication, database integration, dashboard</li>
-                                        <li>Tech Stack: Node.js, Express.js, MongoDB</li>
-                                        <li>Deployment: Vercel</li>
-                                    </ul>
-                                </div>
-                                
-                                <div class="project-item" style="margin-top: 20px;">
-                                    <h3 class="project-title"><i class="fas fa-diamond text-blue"></i> Dice Roll Game Backend</h3>
-                                    <ul class="resume-list">
-                                        <li>Built backend logic for a gambling-style</li>
-                                        <li>Implemented data structures</li>
-                                        <li>Implemented dice game</li>
-                                        <li>Implemented probability system and wallet balance logic</li>
-                                        <li>Used Socket.io for real-time interaction</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="resume-two-col">
-                            <!-- Certifications Placeholder Left -->
-                            <div class="resume-card">
-                                <div class="card-header">
-                                    <i class="fas fa-certificate"></i> Certifications
-                                </div>
-                                <div class="card-content" style="min-height: 50px;">
-                                    <!-- Empty based on image -->
-                                </div>
-                            </div>
-
-                            <!-- Certifications Right -->
-                            <div class="resume-card">
-                                <div class="card-header">
-                                    <i class="fas fa-scroll"></i> Certifications
-                                </div>
-                                <div class="card-content">
-                                    <p style="text-align: center; margin-top: 10px;">
-                                        (Add if you have any – like Coursera, Udemy, etc.)
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="resume-two-col">
-                            <!-- Strengths -->
-                            <div class="resume-card">
-                                <div class="card-header">
-                                    <i class="fas fa-brain"></i> Strengths
-                                </div>
-                                <div class="card-content">
-                                    <ul class="resume-list">
-                                        <li>Fast learner</li>
-                                        <li>Strong logical thinking</li>
-                                        <li>Problem-solving mindset</li>
-                                        <li>Consistent and self-motivated</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- Hobbies & Interests -->
-                            <div class="resume-card">
-                                <div class="card-header">
-                                    <i class="fas fa-palette"></i> Hobbies & Interests
-                                </div>
-                                <div class="card-content">
-                                    <ul class="resume-list">
-                                        <li>Coding & building projects</li>
-                                        <li>Exploring new technologies</li>
-                                        <li>Gaming</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section id="contact" class="contact-section">
-            <div class="contact-container">
-                <!-- Left Side: Contact Information -->
-                <div class="contact-info-col">
-                    <h2 class="contact-headline">Contact Me</h2>
-                    <p class="contact-subtext">Feel free to reach out for collaborations or opportunities.</p>
-                    
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <div class="icon-circle"><i class="fas fa-user"></i></div>
-                            <div class="item-text">
-                                <span class="label">Name</span>
-                                <p>Badal Sharma</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="icon-circle"><i class="fas fa-envelope"></i></div>
-                            <div class="item-text">
-                                <span class="label">Email</span>
-                                <p>badalsharma@email.com</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
-                            <div class="item-text">
-                                <span class="label">Phone</span>
-                                <p>+91 XXXXX XXXXX</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
-                            <div class="item-text">
-                                <span class="label">Location</span>
-                                <p>Faridabad, Haryana, India</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="connect-with-me">
-                        <h3>Connect with me</h3>
-                        <div class="connect-links">
-                            <a href="#" class="connect-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                            <a href="#" class="connect-link"><i class="fab fa-github"></i> GitHub</a>
-                            <a href="#" class="connect-link"><i class="fas fa-globe"></i> Portfolio Website</a>
-                        </div>
-                        <div class="subtle-socials">
-                            <a href="#" aria-label="Twitter/X"><i class="fab fa-twitter"></i></a>
-                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Side: Contact Form -->
-                <div class="contact-form-col">
-                    <div class="form-card">
-                        <form id="mainContactForm">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="c-name">Your Name</label>
-                                    <input type="text" id="c-name" placeholder="John Doe" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="c-email">Your Email</label>
-                                    <input type="email" id="c-email" placeholder="john@example.com" required>
-                                </div>
-                            </div>
-                            <div class="form-row" style="margin-top: 25px;">
-                                <div class="form-group">
-                                    <label for="c-phone">Phone Number (Optional)</label>
-                                    <input type="tel" id="c-phone" placeholder="+91 99999 99999">
-                                </div>
-                                <div class="form-group">
-                                    <label for="c-subject">Subject</label>
-                                    <input type="text" id="c-subject" placeholder="Project Inquiry" required>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-top: 25px;">
-                                <label for="c-message">Your Message</label>
-                                <textarea id="c-message" rows="6" placeholder="How can I help you?" required></textarea>
-                            </div>
-                            <button type="submit" class="btn primary submit-btn contact-submit-btn">Send Message <i class="fas fa-paper-plane" style="margin-left: 8px;"></i></button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Contact Modal -->
-    <div id="contactModal" class="modal">
-        <div class="modal-content">
-            <span id="closeModal" class="close">&times;</span>
-            <h2>Get In Touch</h2>
-            <p>I'd love to hear from you. Fill out the form below and I'll get back to you shortly.</p>
-            <form id="contactForm">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" placeholder="John Doe" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="john@example.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" rows="5" placeholder="How can I help you?" required></textarea>
-                </div>
-                <button type="submit" class="btn primary submit-btn">Send Message</button>
-            </form>
         </div>
-    </div>
+        
+        <div class="hero-image">
+            <div class="image-bg-circle">
+                <img src="hero.png" alt="Badal Portrait" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section id="about" class="section"></section>
+    <section id="skills" class="section"></section>
+    <section id="education" class="section"></section>
+    <section id="work" class="section"></section>
+    <section id="experience" class="section"></section>
+    <section id="contact" class="section"></section>
 
     <script src="script.js"></script>
 </body>
